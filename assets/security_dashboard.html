@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><style>
+body{font-family:Arial;background:#141922;color:#eee;padding:30px}
+h1{color:#e63946} table{width:100%;border-collapse:collapse;background:#1e2733}
+th{background:#0d1117;color:#48cae4;padding:10px;text-align:left}
+td{padding:10px;border-bottom:1px solid #333} code{color:#3fb950}
+.summary{background:#1e2733;padding:20px;border-radius:8px;margin:20px 0;border-left:4px solid #e63946}
+</style></head><body>
+<h1>Autonomous Penetration Test Report</h1>
+<div class="summary">
+  <b>Target:</b> http://127.0.0.1:5000 (authorized sandbox)<br>
+  <b>Endpoints discovered:</b> 5 &nbsp;|&nbsp;
+  <b>Vulnerabilities confirmed:</b> 5<br>
+  <b>Agent decisions logged:</b> 9
+</div>
+<table>
+  <tr><th>Type</th><th>Endpoint</th><th>Severity</th><th>Impact</th><th>Payload</th><th>Adapted</th><th>Remediation</th></tr>
+  
+    <tr>
+      <td><b>XSS</b></td>
+      <td>/search</td>
+      <td><span style="background:#c0392b;color:white;padding:3px 8px;border-radius:4px">CRITICAL 3.00</span></td>
+      <td>Confidentiality</td>
+      <td><code><script>alert('XSS')</script></code></td>
+      <td>No</td>
+      <td>Escape/encode all output; add a Content-Security-Policy.</td>
+    </tr>
+    <tr>
+      <td><b>CMDINJ</b></td>
+      <td>/ping</td>
+      <td><span style="background:#e67e22;color:white;padding:3px 8px;border-radius:4px">HIGH 2.95</span></td>
+      <td>Confidentiality + Integrity + Availability</td>
+      <td><code>127.0.0.1; echo CMDI_PROOF</code></td>
+      <td>No</td>
+      <td>Never pass input to a shell; use safe APIs + allowlists.</td>
+    </tr>
+    <tr>
+      <td><b>CSRF</b></td>
+      <td>/change-email</td>
+      <td><span style="background:#e67e22;color:white;padding:3px 8px;border-radius:4px">HIGH 2.79</span></td>
+      <td>Integrity</td>
+      <td><code>(auto-submit form)</code></td>
+      <td>No</td>
+      <td>Add and verify anti-CSRF tokens on state-changing requests.</td>
+    </tr>
+    <tr>
+      <td><b>SSRF</b></td>
+      <td>/fetch</td>
+      <td><span style="background:#e67e22;color:white;padding:3px 8px;border-radius:4px">HIGH 2.71</span></td>
+      <td>Confidentiality</td>
+      <td><code>http://127.0.0.1:5000/login</code></td>
+      <td>No</td>
+      <td>Allowlist outbound URLs; block internal IP ranges.</td>
+    </tr>
+    <tr>
+      <td><b>SQLI</b></td>
+      <td>/login</td>
+      <td><span style="background:#f1c40f;color:white;padding:3px 8px;border-radius:4px">MEDIUM 2.47</span></td>
+      <td>Confidentiality + Integrity</td>
+      <td><code>' OR 1=1 --</code></td>
+      <td>No</td>
+      <td>Use parameterized queries; never concatenate input into SQL.</td>
+    </tr>
+</table>
+<p style="margin-top:20px;color:#8fa3b8"><i>Responsible disclosure — all testing performed only against the authorized sandbox.</i></p>
+</body></html>
