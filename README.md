@@ -12,6 +12,12 @@ produces a short security report.
 It is a personal project that uses Python, scikit-learn, Flask (for the sandbox), Streamlit
 (for the interface) and pytest/coverage for testing.
 
+## Demo
+
+![Autonomous scan](assets/demo.gif)
+
+The agent discovers the endpoints on its own, decides which attack fits each one, runs them, confirms the five vulnerabilities, explains why each payload was flagged, and prints a remediation summary.
+
 ## What it does
 
 The agent carries out the full testing loop by itself rather than running a fixed script:
