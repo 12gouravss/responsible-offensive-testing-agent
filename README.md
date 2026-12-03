@@ -9,8 +9,7 @@ decides which attacks suit each one, runs them, retries with simple evasion when
 is blocked, re-tests to confirm a fix, and keeps a log explaining every decision. It then
 produces a short security report.
 
-The project was built for a Responsible AI and Data Ethics course and extended afterwards
-as a personal project. It uses Python, scikit-learn, Flask (for the sandbox), Streamlit
+It is a personal project that uses Python, scikit-learn, Flask (for the sandbox), Streamlit
 (for the interface) and pytest/coverage for testing.
 
 ## What it does
@@ -137,6 +136,3 @@ project focuses on the harder detection, robustness and novelty tasks. The class
 single linear model; a transformer-based one would likely handle obfuscation better. The
 crawler is tuned to the sandbox's structure, so generalising it to arbitrary targets is
 future work.
-
-Built for Responsible AI and Data Ethics, SRH University Heidelberg, and extended as a
-personal project.
