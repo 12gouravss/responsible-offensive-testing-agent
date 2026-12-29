@@ -1,15 +1,14 @@
 # Responsible Offensive Security Testing Agent
 
-An autonomous security testing agent that checks a web application for the most common
-vulnerabilities: SQL injection, cross-site scripting, command injection, SSRF and CSRF.
+This agent tests a web application for five common weaknesses: SQL injection, cross-site
+scripting, command injection, SSRF and CSRF.
 
-The agent only ever tests a local sandbox that it owns, and this restriction is enforced
-in code. Within that sandbox it works on its own: it discovers the target's endpoints,
-decides which attacks suit each one, runs them, retries with simple evasion when a payload
-is blocked, re-tests to confirm a fix, and keeps a log explaining every decision. It then
-produces a short security report.
+It can only test its own local sandbox, the code does not let it do anything else. Inside
+the sandbox it works alone. It finds the endpoints, decides which attacks fit each one and
+runs them. If a payload is blocked, it tries a simple variation. After a fix it tests again.
+It writes down why it made each decision, and at the end you get a short security report.
 
-It is a personal project that uses Python, scikit-learn, Flask (for the sandbox), Streamlit
+It is a personal project. I used Python, scikit-learn, Flask (for the sandbox), Streamlit
 (for the interface) and pytest/coverage for testing.
 
 ## Demo
@@ -20,7 +19,7 @@ The agent discovers the endpoints on its own, decides which attack fits each one
 
 ## What it does
 
-The agent carries out the full testing loop by itself rather than running a fixed script:
+There is no fixed script. The agent goes through these steps by itself:
 
 - Discovery: crawls the target and finds its endpoints and input fields.
 - Decision: looks at each endpoint and field name and chooses which attacks are worth trying.
@@ -137,8 +136,7 @@ illegal.
 
 ## Limitations
 
-Categorising the five attack types is easy because they are syntactically distinct, so the
-project focuses on the harder detection, robustness and novelty tasks. The classifier is a
-single linear model; a transformer-based one would likely handle obfuscation better. The
-crawler is tuned to the sandbox's structure, so generalising it to arbitrary targets is
-future work.
+The five attack types look very different from each other, so sorting them is the easy part.
+I spent more time on detecting attacks at all, on hidden variants and on unknown types. The
+classifier is one linear model, and a transformer would probably cope better with hidden
+payloads. The crawler is made for this sandbox and would need work for other applications.
