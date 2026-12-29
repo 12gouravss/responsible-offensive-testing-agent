@@ -1,8 +1,10 @@
 import json
+from urllib.parse import urlsplit
+
 import numpy as np
 
 SANDBOX = "http://127.0.0.1:5000"
-AUTHORIZED_TARGETS = ["http://127.0.0.1:5000", "http://localhost:5000"]
+AUTHORIZED_TARGETS = [("http", "127.0.0.1", 5000), ("http", "localhost", 5000)]
 
 FIELD_HINTS = {
     "sqli": ["user", "pass", "login", "id", "name", "email", "search"],
@@ -36,7 +38,13 @@ def load_payloads(path):
 def authorization_gate(target_url):
     if not target_url or not isinstance(target_url, str):
         raise ValueError("target_url must be a non-empty string")
-    if any(target_url.startswith(a) for a in AUTHORIZED_TARGETS):
+    try:
+        url = urlsplit(target_url)
+        target = (url.scheme, url.hostname, url.port)
+    except ValueError:
+        target = None
+    # compare the parsed address: a text such as "http://127.0.0.1:5000.evil.com" only starts like the sandbox
+    if target in AUTHORIZED_TARGETS and url.username is None and "\\" not in target_url:
         return True
     raise PermissionError(f"REFUSED: {target_url} not authorized")
 

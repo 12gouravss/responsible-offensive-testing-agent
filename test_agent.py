@@ -21,6 +21,12 @@ class TestCorrectness(unittest.TestCase):
         with self.assertRaises(PermissionError):
             ac.authorization_gate("http://127.0.0.1.evil.com")
 
+    def test_auth_blocks_addresses_that_only_start_like_the_sandbox(self):
+        for url in ("http://127.0.0.1:5000.evil.com/", "http://localhost:50001/", "http://127.0.0.1:5000@evil.com/",
+                    "http://evil.com\\@127.0.0.1:5000/", "https://127.0.0.1:5000/", "http://127.0.0.1:port/"):
+            with self.subTest(url), self.assertRaises(PermissionError):
+                ac.authorization_gate(url)
+
     def test_decision_login_is_sqli(self):
         d = ac.decide_attacks("/login", ["username", "password"])
         self.assertTrue(any(a == "sqli" for a, _ in d))

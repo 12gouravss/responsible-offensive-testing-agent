@@ -76,7 +76,7 @@ analysis and a fairness check of whether it detects all five attack types equall
 ## Testing
 
 The core logic lives in `agent_core.py` so it can be imported and tested. The suite in
-`test_agent.py` has 22 tests and reaches 100% coverage of that module. Nine of the tests
+`test_agent.py` has 23 tests and reaches 100% coverage of that module. Nine of the tests
 are weakness tests that look for failures rather than confirm success: empty input, `None`
 values, very long payloads, unusual unicode, and unknown field names, checking that the
 agent degrades gracefully instead of crashing.
@@ -119,7 +119,7 @@ and the autonomous agent with explainability and tests (week 3).
 agent_core.py       Importable agent logic (authorization gate, decisions, classification, explanation)
 sandbox_app.py      Deliberately vulnerable Flask target, local only
 streamlit_app.py    Interface that runs the full scan
-test_agent.py       22 tests (9 weakness tests) with coverage
+test_agent.py       23 tests (9 weakness tests) with coverage
 rebuild_models.py   Regenerates models.pkl with the local scikit-learn version
 models.pkl          Trained classifier and vectoriser
 WEB_APPLICATION_PAYLOADS.jsonl   The payload dataset
